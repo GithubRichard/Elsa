@@ -144,7 +144,14 @@ function makeMockEl(tag = 'div', id = '') {
       toggle(c, f) { if (f === undefined) { classes.has(c) ? classes.delete(c) : classes.add(c); } else f ? classes.add(c) : classes.delete(c); },
       contains(c) { return classes.has(c); },
     },
-    children: [], appendChild(ch) { this.children.push(ch); return ch; }, remove() {},
+    children: [], appendChild(ch) { this.children.push(ch); ch.parentNode = this; return ch; },
+    remove() {
+      const p = this.parentNode;
+      if (p && p.children) {
+        const i = p.children.indexOf(this);
+        if (i >= 0) p.children.splice(i, 1);
+      }
+    },
     addEventListener() {}, setPointerCapture() {}, releasePointerCapture() {},
     getBoundingClientRect() { return { left: 0, top: 0, width: 1069, height: 520, right: 1069, bottom: 520 }; },
     querySelectorAll() { return []; }, querySelector() { return makeMockEl(); },

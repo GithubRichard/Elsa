@@ -108,7 +108,8 @@
     .btn-magic { background: linear-gradient(180deg, #d58aff, #9c55f5); color: #ffffff; border-color: rgba(255,255,255,0.75); }
     .btn-random { background: linear-gradient(180deg, #fff5c0, #ffd966); color: #875200; border-color: rgba(255,255,255,0.85); }
     .btn-photo { background: linear-gradient(180deg, #dff4ff, #9cd8ff); color: #115e96; border-color: rgba(255,255,255,0.85); }
-    .btn-sound { width: 38px; height: 38px; padding: 0; font-size: 17px; background: linear-gradient(180deg, #f9eeff, #e7ccff); color: #7c30b8; border-color: #ffffff; }
+    .btn-audio { height: 38px; padding: 0 11px; font-size: 12.5px; font-weight: 800; background: linear-gradient(180deg, #f9eeff, #e7ccff); color: #7c30b8; border-color: #ffffff; }
+    .btn-audio .audio-icon { font-size: 17px; line-height: 1; }
     .btn-pink { background: linear-gradient(180deg, #ff7eb8, #d93883); color: #ffffff; border-color: rgba(255,255,255,0.75); }
     .btn-rainbow { background: linear-gradient(90deg, #ff5fa2, #ff8c66, #ffc233); color: #ffffff; border-color: rgba(255,255,255,0.75); }
     .btn-mint { background: linear-gradient(180deg, #eafff4, #bdf5d8); color: #0c7a4b; border-color: #ffffff; }
@@ -866,11 +867,241 @@
       background: #dcfce7;
       color: #15803d;
     }
+
+    /* ---- Picture-first "kid mode": big tap targets, stickers, no reading needed ---- */
+    @keyframes kidPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 0 #93c5fd, 0 8px 18px rgba(56,189,248,.28); }
+      50%      { transform: scale(1.06); box-shadow: 0 4px 0 #93c5fd, 0 10px 26px rgba(236,72,153,.38); }
+    }
+    .kid-big-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      min-height: 58px;
+      padding: 6px 14px;
+      border: 3px solid #ffffff;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #ffffff, #e0f2fe);
+      box-shadow: 0 4px 0 #93c5fd, 0 8px 18px rgba(56,189,248,.28);
+      font-size: 36px;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .kid-big-btn:active { transform: translateY(3px) scale(.95); box-shadow: 0 1px 0 #93c5fd; }
+    .kid-big-btn.gold {
+      background: linear-gradient(180deg, #fef9c3, #fcd34d);
+      box-shadow: 0 4px 0 #d97706, 0 8px 20px rgba(217,119,6,.36);
+      animation: kidPulse 1.3s ease-in-out infinite;
+    }
+    .kid-big-btn.sky { background: linear-gradient(180deg, #ffffff, #bae6fd); }
+    .kid-big-btn.soft { background: linear-gradient(180deg, #ffffff, #f1f5f9); box-shadow: 0 4px 0 #cbd5e1; }
+
+    /* Always-visible HUD quest picture */
+    #rpg-quest-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 62px;
+      border: 3px solid #ffffff;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #ffffff, #e0f2fe);
+      box-shadow: 0 4px 0 #93c5fd, 0 8px 16px rgba(56,189,248,.30);
+      font-size: 38px;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    #rpg-quest-icon-btn:active { transform: translateY(3px) scale(.95); }
+    .kid-hud-quest-row { display: flex; align-items: center; gap: 8px; }
+    #rpg-chapter-label { display: flex; gap: 4px; font-size: 15px; letter-spacing: 1px; }
+    .kid-ch-dot { opacity: .35; filter: grayscale(1); }
+    .kid-ch-dot.active { opacity: 1; filter: none; transform: scale(1.25); }
+    .kid-ch-dot.cleared { opacity: 1; filter: none; }
+
+    .kid-dots { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .kid-dot {
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      border: 2px solid #cbd5e1;
+      flex: 0 0 auto;
+    }
+    .kid-dot.on {
+      background: linear-gradient(180deg, #fef08a, #f59e0b);
+      border-color: #ffffff;
+      box-shadow: 0 0 7px #fbbf24;
+    }
+    .kid-dots.lg .kid-dot { width: 22px; height: 22px; border-width: 3px; }
+    .kid-hide { display: none !important; }
+
+    .kid-task-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px;
+      border: 3px solid #bae6fd;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffffff, #f0f9ff);
+      box-shadow: 0 5px 16px rgba(56,189,248,.18);
+    }
+    .kid-task-card.ready { border-color: #fcd34d; background: linear-gradient(180deg, #fffbeb, #fef3c7); }
+    .kid-task-pic { font-size: 62px; line-height: 1; min-width: 96px; min-height: 96px; }
+    .kid-task-side { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+
+    .kid-ch-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .kid-ch-slot {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 62px;
+      border: 3px solid #e2e8f0;
+      border-radius: 18px;
+      background: #f8fafc;
+      font-size: 34px;
+      opacity: .45;
+      filter: grayscale(1);
+    }
+    .kid-ch-slot.active { border-color: #38bdf8; background: #e0f2fe; opacity: 1; filter: none; box-shadow: 0 4px 0 #7dd3fc; }
+    .kid-ch-slot.cleared { border-color: #4ade80; background: #dcfce7; opacity: 1; filter: none; }
+
+    .kid-sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+      gap: 9px;
+    }
+    .kid-sticker {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 78px;
+      border: 3px dashed #cbd5e1;
+      border-radius: 20px;
+      background: #f8fafc;
+      font-size: 42px;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .kid-sticker:active { transform: scale(.93); }
+    .kid-sticker.got {
+      border-style: solid;
+      border-color: #f9a8d4;
+      background: linear-gradient(180deg, #ffffff, #fdf2f8);
+      box-shadow: 0 4px 0 #f9a8d4;
+    }
+
+    .kid-com-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 10px;
+      border: 3px solid #e0f2fe;
+      border-radius: 20px;
+      background: rgba(255,255,255,.95);
+    }
+    .kid-com-row.ready { border-color: #fcd34d; background: #fffbeb; }
+    .kid-com-npc { font-size: 36px; line-height: 1; }
+    .kid-com-needs { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; }
+    .kid-com-need {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 2px solid #fecaca;
+      background: #fef2f2;
+      font-size: 22px;
+      line-height: 1.1;
+    }
+    .kid-com-need.ok { border-color: #86efac; background: #dcfce7; }
+    .kid-com-need small { font-size: 13px; font-weight: 900; color: #475569; }
     .item-card.craft-locked {
       opacity: 0.72;
       border-style: dashed;
       border-color: #a5b4fc;
     }
+
+    /* ---- Picture-first workshop: big picture tiles, no reading needed ---- */
+    .kid-cat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+      gap: 9px;
+    }
+    .kid-cat-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px;
+      min-height: 84px;
+      border: 3px solid #ffffff;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #ffffff, #e0f2fe);
+      box-shadow: 0 4px 0 #93c5fd, 0 8px 16px rgba(56,189,248,.24);
+      font-size: 40px;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .kid-cat-btn:active { transform: translateY(3px) scale(.95); }
+    .kid-cat-btn.on {
+      background: linear-gradient(180deg, #fef9c3, #fcd34d);
+      box-shadow: 0 4px 0 #d97706, 0 8px 20px rgba(217,119,6,.32);
+      animation: kidPulse 1.3s ease-in-out infinite;
+    }
+    .kid-cat-btn small { font-size: 15px; font-weight: 900; color: #0369a1; }
+    .kid-cat-btn.on small { color: #92400e; }
+
+    .kid-recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+      gap: 10px;
+    }
+    .kid-recipe {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 12px 10px;
+      border: 3px dashed #cbd5e1;
+      border-radius: 24px;
+      background: #f8fafc;
+      box-shadow: 0 3px 10px rgba(56,189,248,.10);
+    }
+    .kid-recipe.ready { border-style: solid; border-color: #38bdf8; background: linear-gradient(180deg, #ffffff, #f0f9ff); }
+    .kid-recipe.done  { border-style: solid; border-color: #86efac; background: linear-gradient(180deg, #ffffff, #f0fdf4); }
+    .kid-recipe-pic {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; min-height: 92px;
+      border: 3px solid #ffffff;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #ffffff, #e0f2fe);
+      box-shadow: 0 4px 0 #93c5fd;
+      font-size: 60px;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .kid-recipe-pic:active { transform: translateY(3px) scale(.95); }
+    .kid-recipe.ready .kid-recipe-pic {
+      background: linear-gradient(180deg, #fef9c3, #fcd34d);
+      box-shadow: 0 4px 0 #d97706;
+      animation: kidPulse 1.3s ease-in-out infinite;
+    }
+    .kid-recipe.done .kid-recipe-pic { background: linear-gradient(180deg, #ffffff, #dcfce7); box-shadow: 0 4px 0 #86efac; }
+    .kid-needs { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+    .kid-need {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 2px solid #fecaca;
+      background: #fef2f2;
+      font-size: 21px;
+      line-height: 1.1;
+    }
+    .kid-need.ok { border-color: #86efac; background: #dcfce7; }
+    .kid-need small { font-size: 12px; font-weight: 900; color: #475569; }
+    .kid-recipe-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -895,7 +1126,7 @@
           <span>⚒️</span><span>魔法工坊</span><span id="top-craft-badge" class="rpg-badge-pill hidden">0</span>
         </button>
         <button id="btn-open-quests" onclick="openRpgModal('quest')" class="jelly-btn btn-gold">
-          <span>📜</span><span>皇家任务</span><span id="top-quest-badge" class="rpg-badge-pill hidden">!</span>
+          <span style="font-size:22px;line-height:1;">🧭</span><span>皇家任务</span><span id="top-quest-badge" class="rpg-badge-pill hidden">!</span>
         </button>
         <button onclick="castMagicCelebration()" class="jelly-btn btn-magic">
           <span>❄️</span><span>冰雪魔法</span>
@@ -906,8 +1137,11 @@
         <button onclick="openPhotoModal()" class="jelly-btn btn-photo">
           <span>📸</span><span>拍美照</span>
         </button>
-        <button id="btn-sound" onclick="toggleSound()" title="声音开关" class="jelly-btn btn-sound">
-          🔊
+        <button id="btn-voice" onclick="previewVoiceCue()" title="试听提示音" class="jelly-btn btn-audio">
+          <span class="audio-icon">🎵</span><span>试听音效</span>
+        </button>
+        <button id="btn-sound" onclick="toggleSound()" title="开/关声音" class="jelly-btn btn-audio">
+          <span class="audio-icon" id="sound-icon">🔊</span><span id="sound-label">声音开</span>
         </button>
       </div>
     </header>
@@ -985,17 +1219,23 @@
               </div>
               <div class="rpg-xp-track"><div id="rpg-xp-fill" class="rpg-xp-bar" style="width:0%"></div></div>
               <div id="rpg-hud-body">
-                <div id="rpg-chapter-label">第一章 · 初醒的峡湾晨曦 (1/24)</div>
-                <div id="rpg-quest-title">采集峡湾基础魔法素材</div>
-                <div class="rpg-prog-row">
+                <div id="rpg-chapter-label"></div>
+                <div class="kid-hud-quest-row">
+                  <button type="button" id="rpg-quest-icon-btn" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); kidGuideQuest()" title="听一听要做什么"></button>
+                  <div class="kid-task-side">
+                    <div id="rpg-quest-dots" class="kid-dots"></div>
+                    <div class="rpg-hud-actions">
+                      <button type="button" id="rpg-quest-guide-btn" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); kidGuideQuest()" class="kid-big-btn sky" style="min-width:48px;min-height:48px;font-size:26px;">🧭</button>
+                      <button type="button" id="rpg-quest-claim-btn" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); kidClaimQuest()" class="kid-big-btn gold hidden" style="min-width:48px;min-height:48px;font-size:26px;">🎁</button>
+                      <button type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); openRpgModal('craft')" class="kid-big-btn soft" style="min-width:48px;min-height:48px;font-size:26px;" title="魔法工坊">⚒️</button>
+                      <button type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); openRpgModal('codex')" class="kid-big-btn soft" style="min-width:48px;min-height:48px;font-size:26px;" title="贴纸图鉴">📖</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="rpg-quest-title" class="kid-hide">采集峡湾基础魔法素材</div>
+                <div class="rpg-prog-row kid-hide">
                   <div class="rpg-prog-track"><div id="rpg-quest-fill" class="rpg-prog-bar" style="width:0%"></div></div>
                   <span id="rpg-quest-prog">0/3</span>
-                </div>
-                <div class="rpg-hud-actions">
-                  <button type="button" id="rpg-quest-guide-btn" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); guideCurrentQuest()" class="jelly-btn btn-pill btn-sky" style="padding:3px 9px;font-size:11px;">🧭 指引</button>
-                  <button type="button" id="rpg-quest-claim-btn" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); claimCurrentQuest()" class="jelly-btn btn-pill btn-gold hidden" style="padding:3px 9px;font-size:11px;">🎁 领奖</button>
-                  <button type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); openRpgModal('craft')" class="jelly-btn btn-pill btn-lav" style="padding:3px 9px;font-size:11px;">🎒 工坊</button>
-                  <button type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); openRpgModal('codex')" class="jelly-btn btn-pill" style="padding:3px 9px;font-size:11px;">📖 图鉴</button>
                 </div>
                 <div id="rpg-mat-strip"></div>
               </div>
@@ -1007,8 +1247,8 @@
                 <button type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); toggleZoom()" class="jelly-btn btn-pill btn-soft-pink">
                   <span id="zoom-icon">👧</span><span id="zoom-label">看全身穿搭</span>
                 </button>
-                <button type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); spinPreviewDoll()" class="jelly-btn btn-pill btn-lav">
-                  <span>🔄</span><span>转一圈看背面</span>
+                <button type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); showSpinHint()" class="jelly-btn btn-pill btn-lav">
+                  <span>🖐️</span><span>按住拖动转</span>
                 </button>
               </div>
               <div id="paint-badge">
@@ -1092,8 +1332,8 @@
   <div id="rpg-modal" class="hidden" onclick="handleRpgModalBackdrop(event)">
     <div class="glass-shell rpg-modal-card" onclick="event.stopPropagation()">
       <div class="rpg-modal-head">
-        <span id="rpg-modal-title" style="font-size:16.5px;font-weight:900;color:#0369a1;">❄️ 阿伦黛尔皇家魔法工坊与探险手册</span>
-        <button type="button" onclick="closeRpgModal()" class="jelly-btn btn-pill btn-soft-pink">✕ 关闭</button>
+        <span id="rpg-modal-title" style="font-size:26px;font-weight:900;color:#0369a1;">⚒️ ❄️ 👑</span>
+        <button type="button" onclick="closeRpgModal()" class="kid-big-btn soft" style="min-width:58px;min-height:58px;font-size:30px;" title="关闭">✕</button>
       </div>
       <div id="rpg-modal-tabs" class="btn-row"></div>
       <div id="rpg-modal-inv" class="rpg-inv-bar"></div>
@@ -1454,10 +1694,50 @@
       osc.start(now); osc.stop(now + 0.36);
     }
 
+    function updateSoundButton() {
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (icon) icon.textContent = state.soundOn ? '🔊' : '🔇';
+      if (label) label.textContent = state.soundOn ? '声音开' : '声音关';
+    }
+
     function toggleSound() {
       state.soundOn = !state.soundOn;
-      document.getElementById('btn-sound').textContent = state.soundOn ? '🔊' : '🔇';
+      updateSoundButton();
       if (state.soundOn) playPop();
+    }
+
+    // Picture-first sound cues: short melodies instead of robotic speech synthesis.
+    // Each kind has its own contour so a child can tell events apart without reading.
+    const KID_CUES = {
+      happy:   [523.25, 659.25, 783.99, 1046.50], // rising & bright: quest complete, reward
+      gift:    [659.25, 880.00, 1046.50, 1318.50], // sparkly chime: new relic, delivery
+      hint:    [440.00, 587.33, 659.25],           // gentle three-note: where to go, what to do
+      oops:    [392.00, 349.23, 293.66],           // soft falling: missing materials, already owned
+      welcome: [523.25, 783.99, 1046.50],          // opening a page / switching category
+    };
+    let lastCueKind = '';
+    let lastCueAt = 0;
+
+    function playVoiceCue(kind = 'hint') {
+      if (!state.soundOn) return;
+      const now = Date.now();
+      if (kind === lastCueKind && now - lastCueAt < 120) return;
+      lastCueKind = kind;
+      lastCueAt = now;
+      const notes = KID_CUES[kind] || KID_CUES.hint;
+      notes.forEach((f, i) => {
+        playTone(f, 0.34, i * 0.14, 'triangle', 0.16);
+        playTone(f * 2, 0.20, i * 0.14, 'sine', 0.045);
+      });
+    }
+
+    // Tap 🎵 to hear what the sound cues are like.
+    function previewVoiceCue() {
+      playPop();
+      lastCueKind = '';
+      playVoiceCue('welcome');
+      showDollSpeech('🎵 ✨ 🎶');
     }
 
     // =========================================================================
@@ -5259,6 +5539,7 @@
     let lastPaintUV = null;
     let brushSoundTime = 0;
     const panDrag = { active: false, moved: false, startX: 0, startY: 0, origTx: 0, origTz: 0, origYaw: 0 };
+    const spinDrag = { active: false, moved: false, startX: 0, startYaw: 0, pointerId: null };
 
     glCanvas.addEventListener('contextmenu', (e) => {
       if (state.mode !== 'dressup') e.preventDefault();
@@ -5284,8 +5565,14 @@
             return;
           }
         }
-        // Tapping Elsa in outfit mode spins & sparkles
-        spinPreviewDoll();
+        // Press and drag anywhere outside the face to rotate the dressup model.
+        spinDrag.active = true;
+        spinDrag.moved = false;
+        spinDrag.startX = e.clientX;
+        spinDrag.startYaw = state.dollPreviewTargetYaw;
+        spinDrag.pointerId = e.pointerId;
+        glCanvas.setPointerCapture(e.pointerId);
+        glCanvas.style.cursor = 'grabbing';
         return;
       }
 
@@ -5327,13 +5614,26 @@
         glCanvas.style.cursor = pick3DInteractive(ray) ? 'pointer' : 'grab';
         return;
       }
+      if (spinDrag.active) {
+        const dx = e.clientX - spinDrag.startX;
+        if (!spinDrag.moved && Math.abs(dx) > 4) {
+          spinDrag.moved = true;
+          if (state.zoomedFace) setZoom(false);
+          spinDrag.startYaw = state.dollPreviewTargetYaw;
+        }
+        if (spinDrag.moved) {
+          state.dollPreviewTargetYaw = spinDrag.startYaw + dx * 0.012;
+          glCanvas.style.cursor = 'grabbing';
+        }
+        return;
+      }
       const ray = getScreenRay(e.clientX, e.clientY);
       if (!isPainting3D) {
         if (isMakeupTabActive()) {
           const hover = raySphereUV(ray, liveHeadWorld, HEAD_HIT_RADIUS, state.zoomedFace ? 0 : state.dollPreviewYaw);
-          glCanvas.style.cursor = hover ? 'crosshair' : 'default';
+          glCanvas.style.cursor = hover ? 'crosshair' : 'grab';
         } else {
-          glCanvas.style.cursor = 'pointer';
+          glCanvas.style.cursor = 'grab';
         }
         return;
       }
@@ -5358,6 +5658,14 @@
     function finishWorldPointer(e, isCancel) {
       isPainting3D = false;
       lastPaintUV = null;
+      if (spinDrag.active) {
+        spinDrag.active = false;
+        if (spinDrag.pointerId !== null && glCanvas.releasePointerCapture) {
+          try { glCanvas.releasePointerCapture(spinDrag.pointerId); } catch (err) {}
+        }
+        spinDrag.pointerId = null;
+        glCanvas.style.cursor = 'grab';
+      }
       if (state.mode !== 'dressup' && panDrag.active) {
         const wasDrag = panDrag.moved;
         panDrag.active = false;
@@ -7072,11 +7380,10 @@
 
     function toggleZoom() { playPop(); setZoom(!state.zoomedFace); }
 
-    function spinPreviewDoll() {
-      if (state.zoomedFace) setZoom(false);
-      state.dollPreviewTargetYaw += Math.PI * 0.75;
+    function showSpinHint() {
       playPop();
-      spawn3DSparkles(0, 1.4, 0, 8);
+      playVoiceCue('hint');
+      showDollSpeech('🖐️ ↔️ 🔄 ✨');
     }
 
     function selectTab(tabId) {
@@ -7408,6 +7715,18 @@
     ];
     const RPG_MAT_MAP = Object.fromEntries(RPG_MATERIALS.map((m) => [m.id, m]));
 
+    // Where to go looking for each material, spoken in words a child can follow.
+    const RPG_MAT_VISUALS = {
+      crystal:  { hint: '🏰❄️', zone: 'castle',     say: '去城堡广场找亮晶晶的冰川魔晶' },
+      crocus:   { hint: '🌷🏰', zone: 'castle',     say: '去广场花坛和木屋花园找番红花' },
+      amber:    { hint: '🍁🎡', zone: 'amusement',  say: '去西岸嘉年华的秋林找魔法枫珀' },
+      berry:    { hint: '🫐⛵', zone: 'beach',      say: '去峡湾港口和甜品坊找蓝莓' },
+      pearl:    { hint: '🐚🧊', zone: 'island',     say: '走过冰桥，去阿托哈兰冰岛找记忆冰珠' },
+      rune:     { hint: '🪨🎡', zone: 'amusement',  say: '去西岸的地精石林找符石' },
+      pine:     { hint: '🌲🏡', zone: null,          say: '去东北的小木屋岛找暖炉松果' },
+      stardust: { hint: '🌌✨', zone: 'panorama',   say: '极光星尘散落在整个群岛，晚上会更多哦' },
+    };
+
     // 24 Walkable Respawning 3D Resource Nodes across all 6 Islands (100% clear of tested camera sightlines!)
     const RESOURCE_NODE_DEFS = [
       // Castle Courtyard & Highland (4)
@@ -7550,6 +7869,56 @@
       { id:'q23', ch:6, title:'不朽王国：建成全部 6 座 3D 王国奇观',   desc:'点亮包含「🎆 六十周年极光盛典圣火台」在内的全岛 6 座奇观！', target:6, eval:(r)=>Object.keys(r.builtWonders).length, reward:{ xp:300, inv:{ stardust:3, pure_ice:2 } }, guide:{ mode:'outing', openCraft:'wonder' } },
       { id:'q24', ch:6, title:'极光加冕盛典：登二层露台施展终极魔法',   desc:'登上阿伦黛尔城堡二层冰晶露台挥动神杖，完成一小时加冕史诗！', target:1, eval:(r)=>(r.events.balcony_magic_finale ? 1 : 0), reward:{ xp:500, inv:{ stardust:5 } }, guide:{ mode:'outing', x:0.0, z:-12.6, action:'balcony' } },
     ];
+
+    // Picture-first quest cards for a pre-reading child: one big picture, one short spoken hint.
+    // Kept separate from RPG_QUESTS so the 24 eval closures and catalog counts stay untouched.
+    const RPG_QUEST_VISUALS = {
+      q01: { icon: '❄️', hint: '❄️✨', say: '去捡三颗亮晶晶的冰晶和花朵吧！' },
+      q02: { icon: '⛲', hint: '⛲🦌', say: '找到圆圆的许愿泉，或者去看看小驯鹿！' },
+      q03: { icon: '💎', hint: '⚒️💎', say: '打开魔法工坊，做一颗蓝蓝的冰之心！' },
+      q04: { icon: '⛩️', hint: '🏰⛩️', say: '在工坊里造一座亮晶晶的大门！' },
+      q05: { icon: '🍁', hint: '🍁🪨', say: '去西边的树林，捡五片枫叶和小石头！' },
+      q06: { icon: '🎡', hint: '🎡☁️', say: '坐上高高的摩天轮，到云朵上面看一看！' },
+      q07: { icon: '🥾', hint: '⚒️🥾', say: '在工坊做一双跑得飞快的冰靴子！' },
+      q08: { icon: '📦', hint: '📜📦', say: '打开任务本，把东西送给好朋友吧！' },
+      q09: { icon: '🫐', hint: '🫐⛵', say: '去港口捡四颗蓝莓，再看看大帆船！' },
+      q10: { icon: '🍰', hint: '🍰🥛', say: '在烘焙炉做一个香香甜甜的小点心！' },
+      q11: { icon: '🦌', hint: '🦌💖', say: '喂小伙伴吃点心，让它更喜欢你！' },
+      q12: { icon: '🗼', hint: '🏰🗼', say: '再建两座漂亮的冰城堡和灯塔！' },
+      q13: { icon: '🌲', hint: '🌲🏡', say: '过小桥去木屋岛，捡松果再进屋烤火！' },
+      q14: { icon: '🧲', hint: '⚒️🧲', say: '在工坊做一个会吸东西的魔法小环！' },
+      q15: { icon: '⛄', hint: '⛄🏰', say: '在花园堆一个雪宝，再造一座奇观！' },
+      q16: { icon: '📜', hint: '📜🎁', say: '再帮大家送三次东西吧！' },
+      q17: { icon: '🐚', hint: '🐚💎', say: '走过冰桥，打开大贝壳，捡三颗珍珠！' },
+      q18: { icon: '🌌', hint: '🌌✨', say: '按下极光夜景，去捡四颗亮亮的星星！' },
+      q19: { icon: '🔮', hint: '💎🔮', say: '集齐八件宝贝，再建一座魔法圣坛！' },
+      q20: { icon: '👗', hint: '⚒️👗', say: '在工坊做一件闪亮亮的新衣服！' },
+      q21: { icon: '👑', hint: '👗👑🔮', say: '把神袍、王冠和魔法杖都做出来！' },
+      q22: { icon: '🎆', hint: '🦌📦🎆', say: '和小伙伴更亲近，再帮大家送六次东西！' },
+      q23: { icon: '🏰', hint: '🏰🎆', say: '把六座漂亮的冰建筑全都造好！' },
+      q24: { icon: '👑', hint: '👑❄️', say: '登上城堡高高的露台，挥动魔法杖吧！' },
+    };
+    const RPG_QUEST_FALLBACK = { icon: '⭐', hint: '✨', say: '去玩一玩吧！' };
+    function questVisual(q) {
+      return (q && q.id && RPG_QUEST_VISUALS[q.id]) || RPG_QUEST_FALLBACK;
+    }
+
+    // Spoken hints for the 12 codex stickers, derived from each relic's clue.
+    const RPG_RELIC_VISUALS = {
+      relic_wind:   { hint: '🍃🏰', say: '爬上城堡高高的露台，挥一挥魔法！' },
+      relic_fire:   { hint: '🔥🦎', say: '走过冰桥，去找会喷小火苗的布鲁尼！' },
+      relic_water:  { hint: '🌊🐴', say: '去港口找一找会跳水的小马！' },
+      relic_earth:  { hint: '🪨🤸', say: '去嘉年华玩一次蹦蹦床吧！' },
+      relic_fifth:  { hint: '🐚💎', say: '在冰岛打开一个大大的贝壳！' },
+      relic_throne: { hint: '👑🏰', say: '走进城堡大殿，坐上蓝宝石宝座！' },
+      relic_olaf:   { hint: '⛄🌲', say: '在木屋花园堆一个高高的雪宝！' },
+      relic_ship:   { hint: '⛵🔔', say: '去木码头敲一敲大船上的铃铛！' },
+      relic_ferris: { hint: '🎡☁️', say: '坐摩天轮升到最高最高的地方！' },
+      relic_chalet: { hint: '🔥🏡', say: '推开小木屋的门，去烤暖暖的火！' },
+      relic_aurora: { hint: '🌌✨', say: '按一下极光夜景，看看漂亮的夜空！' },
+      relic_swan:   { hint: '🦢❄️', say: '在海边用魔法堆一座高高的冰雕！' },
+    };
+    const RPG_CHAPTER_STICKERS = ['❄️', '🍁', '⛵', '🔥', '💎', '👑'];
 
     const COMMISSION_NPCS = [
       { name: '安娜公主',       icon: '🌻', line: '姐姐，王国庆典装饰还需要这些素材，拜托啦！' },
@@ -7742,7 +8111,8 @@
       r.relics[relicId] = true;
       playMagicMelody();
       addRpgXp(60);
-      pushHarvestToast(`📖 发现秘宝：${def.icon} ${def.name} (+60 XP)`, true);
+      pushHarvestToast(`📖 ${def.icon} ✨`, true);
+      playVoiceCue('gift');
       saveRpgState();
       refreshRpgHud();
       return true;
@@ -8062,6 +8432,21 @@
       return n;
     }
 
+    function kidDotsHtml(cur, target, large = false) {
+      const n = Math.min(12, Math.max(1, target || 1));
+      let out = '';
+      for (let i = 0; i < n; i++) out += `<span class="kid-dot ${i < cur ? 'on' : ''}"></span>`;
+      return `<div class="kid-dots${large ? ' lg' : ''}">${out}</div>`;
+    }
+
+    function kidChapterDotsHtml(chNum, cleared, active) {
+      return RPG_CHAPTER_STICKERS.map((st, idx) => {
+        const n = idx + 1;
+        const cls = cleared || n < chNum ? 'cleared' : (active && n === chNum ? 'active' : '');
+        return `<span class="kid-ch-dot ${cls}">${st}</span>`;
+      }).join('');
+    }
+
     function refreshRpgHud() {
       const r = state.rpg;
       ensureCommissions();
@@ -8073,6 +8458,8 @@
       const qtEl = document.getElementById('rpg-quest-title');
       const qFill = document.getElementById('rpg-quest-fill');
       const qProg = document.getElementById('rpg-quest-prog');
+      const qIconBtn = document.getElementById('rpg-quest-icon-btn');
+      const qDots = document.getElementById('rpg-quest-dots');
       const guideBtn = document.getElementById('rpg-quest-guide-btn');
       const claimBtn = document.getElementById('rpg-quest-claim-btn');
       const matStrip = document.getElementById('rpg-mat-strip');
@@ -8089,15 +8476,20 @@
       if (q) {
         const cur = Math.min(q.target, q.eval(r));
         const ready = cur >= q.target;
+        const vis = questVisual(q);
         hasClaimable = ready;
-        if (chEl) chEl.textContent = `${RPG_CHAPTERS[q.ch - 1]} (${r.questIdx + 1}/${RPG_QUESTS.length})`;
+        if (chEl) chEl.innerHTML = kidChapterDotsHtml(q.ch, false, true);
+        if (qIconBtn) qIconBtn.textContent = ready ? '🎁' : vis.icon;
+        if (qDots) qDots.innerHTML = kidDotsHtml(cur, q.target);
         if (qtEl) qtEl.textContent = q.title;
         if (qFill) qFill.style.width = Math.round((cur / Math.max(1, q.target)) * 100) + '%';
         if (qProg) qProg.textContent = `${cur}/${q.target}`;
         if (guideBtn) guideBtn.classList.toggle('hidden', ready);
         if (claimBtn) claimBtn.classList.toggle('hidden', !ready);
       } else {
-        if (chEl) chEl.textContent = '👑 阿伦黛尔极光加冕史诗已完成！';
+        if (chEl) chEl.innerHTML = kidChapterDotsHtml(6, true, false);
+        if (qIconBtn) qIconBtn.textContent = '👑';
+        if (qDots) qDots.innerHTML = kidDotsHtml(1, 1);
         if (qtEl) qtEl.textContent = `自由探索 · 已完成 ${r.stats.commissionsDone} 单委托 · ${Object.keys(r.relics).length}/12 秘宝`;
         if (qFill) qFill.style.width = '100%';
         if (qProg) qProg.textContent = '24/24';
@@ -8140,6 +8532,27 @@
       playPop();
     }
 
+    function kidGuideQuest() {
+      const q = getCurrentQuest();
+      if (!q) return;
+      playVoiceCue('hint');
+      guideCurrentQuest();
+    }
+
+    function kidClaimQuest() {
+      if (claimCurrentQuest()) playVoiceCue('happy');
+    }
+
+    function kidRelicHint(relicId) {
+      const rl = RPG_RELICS.find((x) => x.id === relicId);
+      if (!rl) return;
+      const vis = RPG_RELIC_VISUALS[relicId] || { hint: '✨', say: '去玩一玩吧！' };
+      const got = !!state.rpg.relics[relicId];
+      playPop();
+      playVoiceCue(got ? 'happy' : 'hint');
+      showDollSpeech(got ? rl.icon + ' ✨' : vis.hint + ' ❓');
+    }
+
     function guideCurrentQuest() {
       const q = getCurrentQuest();
       if (!q) return;
@@ -8154,7 +8567,7 @@
       if (g.action === 'ferris')   { visitFerrisWheel(); return; }
       if (g.action === 'balcony')  { visitPalaceBalcony(); return; }
       if (g.x !== undefined && g.z !== undefined) {
-        showDollSpeech(`🧭 正在前往任务目标：${q.title}！`);
+        showDollSpeech(questVisual(q).hint + ' 👆');
         walkPrincessTo(g.x, g.z);
       }
     }
@@ -8171,12 +8584,14 @@
       r.questIdx++;
       if (r.questIdx >= RPG_QUESTS.length) {
         r.campaignFinished = true;
-        showDollSpeech('🎆 恭喜完成一小时《阿伦黛尔极光加冕盛典》全部六章二十四幕史诗任务！荣耀永恒！👑❄️');
-        pushHarvestToast('👑 史诗通关！获得称号「永恒第五元素女王」！', true);
+        showDollSpeech('👑 ❄️ 🎆 ✨');
+        playVoiceCue('happy');
+        pushHarvestToast('👑 ✨ 🎆', true);
       } else {
         const nextQ = RPG_QUESTS[r.questIdx];
-        showDollSpeech(`🎉 完成任务「${q.title}」！下一目标：${nextQ.title}`);
-        pushHarvestToast(`🎁 领取任务奖励：${q.title}`, true);
+        showDollSpeech('🎉 ' + questVisual(nextQ).icon);
+        playVoiceCue('welcome');
+        pushHarvestToast('🎁 ✨', true);
       }
       playMagicMelody();
       spawn3DSparkles(liveFeetWorld[0], liveFeetWorld[1] + 1.5, liveFeetWorld[2], 24);
@@ -8194,7 +8609,11 @@
       if (rec.once && hasCrafted(recipeId)) return false;
       if (!canAffordCost(rec.cost)) {
         playPop();
-        pushHarvestToast('素材不足，去群岛继续收集闪耀晶簇吧！❄️');
+        const miss = Object.entries(rec.cost).filter(([k, need]) => (r.inv[k] || 0) < need)
+          .map(([k]) => (RPG_MAT_MAP[k] || { icon: '✨' }).icon).join('');
+        pushHarvestToast(`🔍 ${miss} ❓`);
+        playVoiceCue('oops');
+        showDollSpeech(`🔍 ${miss} ❓`);
         return false;
       }
 
@@ -8222,7 +8641,7 @@
 
       playBuildSound();
       playMagicMelody();
-      addRpgXp(rec.xp, `⚒️ 制作完成：${rec.icon} ${rec.name}`);
+      addRpgXp(rec.xp, `${rec.icon} ✨ 🎉`);
       saveRpgState();
       renderPanel();
       refreshRpgHud();
@@ -8284,8 +8703,9 @@
       if (com.bonusMat) addInvItem(com.bonusMat, 1);
       const bMat = RPG_MAT_MAP[com.bonusMat];
       playMagicMelody();
-      addRpgXp(com.xp, `📜 交付「${com.title}」`);
-      if (bMat) pushHarvestToast(`🎁 ${com.npcIcon}${com.npcName} 回赠 +1 ${bMat.icon}${bMat.name}`, true);
+      addRpgXp(com.xp, `📜 ${com.npcIcon} 🎁`);
+      if (bMat) pushHarvestToast(`🎁 ${com.npcIcon} ${bMat.icon} ✨`, true);
+      playVoiceCue('gift');
       r.commissions[slotIdx] = generateCommission(getCurrentChapterNumber());
       saveRpgState();
       refreshRpgHud();
@@ -8327,22 +8747,65 @@
       if (e && e.target && e.target.id === 'rpg-modal') closeRpgModal();
     }
 
-    function selectRpgModalTab(tab) {
+    function kidSelectTab(tab) {
       playPop();
       state.rpg.modalTab = tab;
+      const icons = { craft: '⚒️', quest: '🧭', companion: '🦌', codex: '📖' };
+      playVoiceCue('welcome');
+      showDollSpeech(`${icons[tab] || '✨'} ✨`);
       renderRpgModal();
     }
 
-    function selectCraftCategory(cat) {
+    function kidSelectCraftCategory(cat) {
       playPop();
       state.rpg.craftCat = cat;
+      const icons = { all: '✨', refine: '⚗️', gear: '👑', food: '🍰', wonder: '🏰' };
+      playVoiceCue('welcome');
+      showDollSpeech(`${icons[cat] || '✨'} ✨`);
       renderRpgModal();
     }
 
-    function formatItemLabel(id) {
-      if (RPG_MAT_MAP[id]) return `${RPG_MAT_MAP[id].icon}${RPG_MAT_MAP[id].name}`;
-      if (RPG_RECIPE_MAP[id]) return `${RPG_RECIPE_MAP[id].icon}${RPG_RECIPE_MAP[id].name}`;
-      return id;
+    function kidInvHint(matId) {
+      const m = RPG_MAT_MAP[matId];
+      if (!m) return;
+      playPop();
+      const have = state.rpg.inv[matId] || 0;
+      const vis = RPG_MAT_VISUALS[matId] || { hint: '🔍', zone: null, say: '去王国里找一找吧' };
+
+      // Refined essences are made at the workshop, not gathered in the world.
+      if (m.tier === 'refined') {
+        playVoiceCue('hint');
+        showDollSpeech(`⚒️ ${m.icon} ✨`);
+        state.rpg.modalTab = 'craft';
+        state.rpg.craftCat = 'refine';
+        renderRpgModal();
+        return;
+      }
+
+      playVoiceCue('hint');
+      const node = resourceNodes.find((n) => n.type === matId && n.cooldown <= 0)
+                || resourceNodes.find((n) => n.type === matId);
+      closeRpgModal();
+      if (state.mode !== 'outing') switchMainMode('outing');
+      focusZoneIfPanorama(vis.zone || null);
+      showDollSpeech(`🔍 ${m.icon} ${vis.hint} ×${have} 👆`);
+      if (node) walkPrincessTo(node.x, node.z);
+    }
+
+    function kidRecipeHint(recId) {
+      const rec = RPG_RECIPE_MAP[recId];
+      if (!rec) return;
+      playPop();
+      if (rec.once && hasCrafted(recId)) {
+        playVoiceCue('oops');
+        showDollSpeech(`${rec.icon} ✅ ✨`);
+        return;
+      }
+      const missing = Object.entries(rec.cost).filter(([k, need]) => (state.rpg.inv[k] || 0) < need);
+      if (missing.length === 0) { craftRecipe(recId); return; }
+      const icons = missing.map(([k]) => (RPG_MAT_MAP[k] || { icon: '✨' }).icon).join('');
+      playVoiceCue('oops');
+      showDollSpeech(`🔍 ${icons} ❓`);
     }
 
     function renderRpgModal() {
@@ -8354,72 +8817,68 @@
       if (!tabsEl || !invEl || !bodyEl) return;
 
       const tabs = [
-        { id: 'craft',     icon: '⚒️', label: `魔法工坊 (${countCraftableRecipes()})` },
-        { id: 'quest',     icon: '📜', label: `六章任务与委托` },
-        { id: 'companion', icon: '🦌', label: `伙伴养成 Lv.${r.companionBondLvl}` },
-        { id: 'codex',     icon: '📖', label: `皇家图鉴 (${Object.keys(r.relics).length}/12)` },
+        { id: 'craft',     icon: '⚒️', say: '魔法工坊，做东西啦' },
+        { id: 'quest',     icon: '🧭', say: '看看要做什么' },
+        { id: 'companion', icon: '🦌', say: '和小伙伴玩' },
+        { id: 'codex',     icon: '📖', say: '看看贴纸本' },
       ];
       tabsEl.innerHTML = tabs.map((t) => {
         const active = r.modalTab === t.id;
+        const badge = (t.id === 'craft' && countCraftableRecipes() > 0) ? '✨'
+                    : (t.id === 'quest' && (getCurrentQuest() && isQuestReady(getCurrentQuest()) || countReadyCommissions() > 0)) ? '🎁' : '';
         return `
-          <button type="button" onclick="selectRpgModalTab('${t.id}')" class="jelly-btn btn-pill"
-            style="background:${active ? 'linear-gradient(180deg,#38bdf8,#0284c7)' : '#ffffff'}; color:${active ? '#ffffff' : '#334155'}; border-color:${active ? '#ffffff' : '#bae6fd'}">
-            <span>${t.icon}</span><span>${t.label}</span>
+          <button type="button" onclick="kidSelectTab('${t.id}')" class="kid-big-btn ${active ? 'gold' : 'sky'}" title="${t.say}" style="min-width:70px;min-height:70px;font-size:38px;">
+            ${t.icon}${badge ? `<span style="font-size:16px;position:relative;top:-14px;left:-2px;">${badge}</span>` : ''}
           </button>
         `;
       }).join('');
 
       invEl.innerHTML = RPG_MATERIALS.map((m) => `
-        <span class="rpg-inv-chip ${m.tier === 'refined' ? 'refined' : ''}" title="${m.zone}">
-          <span>${m.icon}</span><span>${m.name}</span><strong>×${r.inv[m.id] || 0}</strong>
-        </span>
+        <button type="button" onclick="kidInvHint('${m.id}')" class="kid-need ${(r.inv[m.id] || 0) > 0 ? 'ok' : ''}" title="${m.tier === 'refined' ? '⚒️ 在魔法工坊做出来' : (RPG_MAT_VISUALS[m.id] || { say: m.zone }).say}" style="cursor:pointer;">
+          ${m.icon}<small>${r.inv[m.id] || 0}</small>
+        </button>
       `).join('');
 
       if (r.modalTab === 'craft') {
         const cats = [
-          { id: 'all',    label: '✨ 全部配方 (20)' },
-          { id: 'refine', label: '⚗️ 元素提纯 (4)' },
-          { id: 'gear',   label: '👑 高定与魔导 (6)' },
-          { id: 'food',   label: '🍰 峡湾烘焙 (4)' },
-          { id: 'wonder', label: '🏰 王国奇观 (6)' },
+          { id: 'all',    icon: '✨', say: '全部宝贝' },
+          { id: 'refine', icon: '⚗️', say: '变亮晶晶' },
+          { id: 'gear',   icon: '👑', say: '做新衣服和魔法道具' },
+          { id: 'food',   icon: '🍰', say: '做好吃的点心' },
+          { id: 'wonder', icon: '🏰', say: '盖大城堡' },
         ];
         const filtered = r.craftCat === 'all' ? RPG_RECIPES : RPG_RECIPES.filter((x) => x.cat === r.craftCat);
         bodyEl.innerHTML = `
-          <div class="btn-row">
+          <div class="kid-cat-strip">
             ${cats.map((c) => `
-              <button type="button" onclick="selectCraftCategory('${c.id}')" class="jelly-btn btn-pill ${r.craftCat === c.id ? 'btn-magic' : ''}" style="font-size:11.5px;padding:4px 10px;">
-                ${c.label}
+              <button type="button" onclick="kidSelectCraftCategory('${c.id}')" class="kid-cat-btn ${r.craftCat === c.id ? 'on' : ''}" title="${c.say}">
+                ${c.icon}<small>${filtered.length && c.id === r.craftCat ? '👆' : ''}</small>
               </button>
             `).join('')}
           </div>
-          <div class="rpg-grid-2">
+          <div class="kid-recipe-grid">
             ${filtered.map((rec) => {
               const done = !!(rec.once && hasCrafted(rec.id));
               const can = !done && canAffordCost(rec.cost);
               const ownedCount = rec.outputMat ? (r.inv[rec.outputMat] || 0) : (rec.cat === 'food' ? (r.inv[rec.id] || 0) : 0);
-              const costHtml = Object.entries(rec.cost).map(([k, need]) => {
+              const needsHtml = Object.entries(rec.cost).map(([k, need]) => {
                 const have = r.inv[k] || 0;
-                return `<span class="rpg-cost-tag ${have >= need ? 'ok' : ''}">${formatItemLabel(k)} ${have}/${need}</span>`;
+                const m = RPG_MAT_MAP[k];
+                return `<span class="kid-need ${have >= need ? 'ok' : ''}">${m ? m.icon : '✨'}<small>${have}/${need}</small></span>`;
               }).join('');
-              let btnHtml = '';
-              if (done && rec.unlockSlot) {
-                btnHtml = `<button type="button" onclick="equipCraftedCouture('${rec.id}')" class="jelly-btn btn-pill btn-magic" style="width:100%;">👗 立即穿戴</button>`;
-              } else if (done) {
-                btnHtml = `<div style="text-align:center;font-size:12px;font-weight:800;color:#15803d;">✅ 已永久建成 / 激活</div>`;
-              } else {
-                btnHtml = `<button type="button" onclick="craftRecipe('${rec.id}')" class="jelly-btn btn-pill ${can ? 'btn-sky' : ''}" style="width:100%;opacity:${can ? '1' : '0.6'};">${can ? '✨ 立即制作' : '素材不足'}</button>`;
-              }
+              let picIcon = rec.icon;
+              let picAction = `kidRecipeHint('${rec.id}')`;
+              if (done && rec.unlockSlot) { picIcon = '👗'; picAction = `equipCraftedCouture('${rec.id}')`; }
+              else if (done) picIcon = '✅';
+              else if (can) { picIcon = rec.icon; picAction = `craftRecipe('${rec.id}')`; }
               return `
-                <div class="rpg-card ${done ? 'done' : (can ? 'ready' : '')}">
-                  <div class="rpg-card-top">
-                    <span class="rpg-card-name">${rec.icon} ${rec.name}</span>
-                    <span style="font-size:11px;font-weight:800;color:#7c3aed;">${ownedCount > 0 ? '已有×' + ownedCount : '+' + rec.xp + ' XP'}</span>
-                  </div>
-                  <div class="rpg-card-desc">${rec.desc}</div>
-                  <div class="rpg-cost-row">${costHtml}</div>
-                  <div style="display:flex;gap:6px;margin-top:auto;">
-                    ${btnHtml}
-                    ${rec.cat === 'food' && ownedCount > 0 ? `<button type="button" onclick="useCraftedFood('${rec.id}')" class="jelly-btn btn-pill btn-pink" style="white-space:nowrap;">🦌 投喂</button>` : ''}
+                <div class="kid-recipe ${done ? 'done' : (can ? 'ready' : '')}">
+                  <button type="button" onclick="${picAction}" class="kid-recipe-pic" title="${can ? '点一下就做好啦' : (done ? '已经有啦' : '还差一点材料')}">${picIcon}</button>
+                  <div class="kid-needs">${needsHtml}</div>
+                  <div class="kid-recipe-actions">
+                    ${done && rec.unlockSlot ? `<button type="button" onclick="equipCraftedCouture('${rec.id}')" class="kid-big-btn gold" style="min-width:58px;min-height:58px;font-size:30px;" title="穿上它">👗</button>` : ''}
+                    ${rec.cat === 'food' && ownedCount > 0 ? `<button type="button" onclick="useCraftedFood('${rec.id}')" class="kid-big-btn sky" style="min-width:58px;min-height:58px;font-size:30px;" title="喂给小伙伴">🦌</button>` : ''}
+                    ${ownedCount > 0 ? `<span class="kid-need ok" style="font-size:16px;">${rec.icon}<small>×${ownedCount}</small></span>` : ''}
                   </div>
                 </div>
               `;
@@ -8429,69 +8888,52 @@
       } else if (r.modalTab === 'quest') {
         const q = getCurrentQuest();
         const curCh = getCurrentChapterNumber();
-        const chHtml = RPG_CHAPTERS.map((name, idx) => {
+        const chHtml = RPG_CHAPTER_STICKERS.map((sticker, idx) => {
           const chNum = idx + 1;
           const cls = r.campaignFinished || chNum < curCh ? 'cleared' : (chNum === curCh ? 'active' : '');
-          return `<div class="rpg-ch-pill ${cls}">第${chNum}章<br>${cls === 'cleared' ? '✅' : (cls === 'active' ? '⭐进行中' : '🔒')}</div>`;
+          return `<div class="kid-ch-slot ${cls}">${sticker}</div>`;
         }).join('');
         let mainQuestHtml = '';
         if (q) {
           const cur = Math.min(q.target, q.eval(r));
           const ready = cur >= q.target;
-          const rewStr = Object.entries((q.reward && q.reward.inv) || {}).map(([k, v]) => `${formatItemLabel(k)}×${v}`).join(' + ');
+          const vis = questVisual(q);
           mainQuestHtml = `
-            <div class="rpg-card ${ready ? 'done' : 'ready'}">
-              <div class="rpg-card-top">
-                <span class="rpg-card-name">🌟 ${RPG_CHAPTERS[q.ch - 1]} · 第 ${r.questIdx + 1}/24 幕</span>
-                <span style="font-size:12px;font-weight:900;color:#0284c7;">进度 ${cur}/${q.target}</span>
-              </div>
-              <div style="font-size:14.5px;font-weight:900;color:#0f172a;">${q.title}</div>
-              <div class="rpg-card-desc">${q.desc}</div>
-              <div style="font-size:11.5px;font-weight:800;color:#b45309;">🎁 奖励：+${q.reward.xp} XP${rewStr ? ' · ' + rewStr : ''} · ⭐庆典星章×1</div>
-              <div class="btn-row" style="margin-top:4px;">
+            <div class="kid-task-card ${ready ? 'ready' : ''}">
+              <button type="button" onclick="kidGuideQuest()" class="kid-big-btn sky kid-task-pic" title="听一听、去一去">${ready ? '🎁' : vis.icon}</button>
+              <div class="kid-task-side">
+                ${kidDotsHtml(cur, q.target, true)}
                 ${ready
-                  ? `<button type="button" onclick="claimCurrentQuest()" class="jelly-btn btn-pill btn-gold">🎁 领取任务奖励并开启下一幕</button>`
-                  : `<button type="button" onclick="guideCurrentQuest()" class="jelly-btn btn-pill btn-sky">🧭 一键指引前往</button>`
+                  ? `<button type="button" onclick="kidClaimQuest()" class="kid-big-btn gold">🎁</button>`
+                  : `<button type="button" onclick="kidGuideQuest()" class="kid-big-btn sky">🧭</button>`
                 }
               </div>
             </div>
           `;
         } else {
-          mainQuestHtml = `
-            <div class="rpg-card done">
-              <div class="rpg-card-name">👑 阿伦黛尔极光加冕盛典 · 六章史诗圆满通关！</div>
-              <div class="rpg-card-desc">你已带领艾莎完成全部 24 幕主线任务！可继续通过下方无限皇室居民委托冲击声望 Lv.20 与全图鉴 100%！</div>
-            </div>
-          `;
+          mainQuestHtml = `<div class="kid-task-card ready"><div class="kid-task-pic">👑</div></div>`;
         }
         const comHtml = r.commissions.map((c, idx) => {
           const can = canAffordCost(c.req);
           const reqTags = Object.entries(c.req).map(([k, need]) => {
             const have = r.inv[k] || 0;
-            return `<span class="rpg-cost-tag ${have >= need ? 'ok' : ''}">${formatItemLabel(k)} ${have}/${need}</span>`;
+            const m = RPG_MAT_MAP[k];
+            return `<span class="kid-com-need ${have >= need ? 'ok' : ''}">${m ? m.icon : '✨'}<small>${have}/${need}</small></span>`;
           }).join('');
-          const bMat = RPG_MAT_MAP[c.bonusMat];
           return `
-            <div class="rpg-card ${can ? 'ready' : ''}">
-              <div class="rpg-card-top">
-                <span class="rpg-card-name">${c.npcIcon} ${c.npcName} · ${c.title}</span>
-                <span style="font-size:11px;font-weight:800;color:#b45309;">+${c.xp} XP</span>
-              </div>
-              <div class="rpg-card-desc">“${c.line}”</div>
-              <div class="rpg-cost-row">${reqTags}</div>
-              <div style="font-size:11px;font-weight:800;color:#0369a1;">回赠：${bMat ? bMat.icon + bMat.name + '×1' : ''} + ⭐庆典星章×1</div>
-              <div style="display:flex;gap:6px;margin-top:auto;">
-                <button type="button" onclick="deliverCommission(${idx})" class="jelly-btn btn-pill ${can ? 'btn-gold' : ''}" style="flex:1;opacity:${can ? '1' : '0.6'};">${can ? '📦 交付委托' : '素材待收集'}</button>
-                <button type="button" onclick="refreshCommission(${idx})" class="jelly-btn btn-pill" title="换一单新委托">🔄</button>
-              </div>
+            <div class="kid-com-row ${can ? 'ready' : ''}">
+              <span class="kid-com-npc">${c.npcIcon}</span>
+              <div class="kid-com-needs">${reqTags}</div>
+              <button type="button" onclick="deliverCommission(${idx})" class="kid-big-btn ${can ? 'gold' : 'soft'}" style="min-width:58px;min-height:58px;font-size:30px;">📦</button>
+              <button type="button" onclick="refreshCommission(${idx})" class="kid-big-btn soft" style="min-width:48px;min-height:48px;font-size:24px;" title="换一个">🔄</button>
             </div>
           `;
         }).join('');
         bodyEl.innerHTML = `
-          <div class="rpg-chapter-strip">${chHtml}</div>
+          <div class="kid-ch-strip">${chHtml}</div>
           ${mainQuestHtml}
-          <div style="font-size:13.5px;font-weight:900;color:#7e22ce;margin-top:2px;">📋 阿伦黛尔皇室居民委托榜（已完成 ${r.stats.commissionsDone} 单 · 无限循环）</div>
-          <div class="rpg-grid-2">${comHtml}</div>
+          <div class="kid-com-row" style="border-style:dashed;"><span class="kid-com-npc">🎁</span><div class="kid-com-needs" style="font-size:22px;">${'⭐'.repeat(Math.min(10, r.stats.commissionsDone)) || '⭐'}</div></div>
+          ${comHtml}
         `;
       } else if (r.modalTab === 'companion') {
         const pets = [
@@ -8549,34 +8991,26 @@
         bodyEl.innerHTML = `
           <div class="rpg-card ready">
             <div class="rpg-card-top">
-              <span class="rpg-card-name">👑 阿伦黛尔皇家探险总档案 · 完成度 ${totalPct}%</span>
-              <span style="font-size:12px;font-weight:800;color:#7c3aed;">⏱️ 累计游玩 ${formatPlayTime(r.playSeconds)} / 60:00</span>
+              <span style="font-size:26px;">👑 ${totalPct}%</span>
+              <span style="font-size:12px;font-weight:800;color:#7c3aed;">⏱️ ${formatPlayTime(r.playSeconds)}</span>
             </div>
-            <div class="rpg-cost-row">
-              <span class="rpg-cost-tag ok">❄️ 累计采集 ${r.stats.totalHarvested} 次</span>
-              <span class="rpg-cost-tag ok">⚒️ 配方制作 ${recipesUnlocked}/20 种</span>
-              <span class="rpg-cost-tag ok">🏰 王国奇观 ${wondersBuilt}/6 座</span>
-              <span class="rpg-cost-tag ok">📖 自然秘宝 ${relicFound}/12 件</span>
-              <span class="rpg-cost-tag ok">⭐ 庆典星章 ${r.prestigeStars} 枚</span>
+            <div class="rpg-cost-row" style="font-size:20px;">
+              <span class="rpg-cost-tag ok">❄️ ${r.stats.totalHarvested}</span>
+              <span class="rpg-cost-tag ok">⚒️ ${recipesUnlocked}/20</span>
+              <span class="rpg-cost-tag ok">🏰 ${wondersBuilt}/6</span>
+              <span class="rpg-cost-tag ok">📖 ${relicFound}/12</span>
+              <span class="rpg-cost-tag ok">⭐ ${r.prestigeStars}</span>
             </div>
             <div class="btn-row" style="margin-top:4px;">
-              <button type="button" onclick="saveRpgManual()" class="jelly-btn btn-pill btn-sky">💾 立即保存进度</button>
-              <button type="button" onclick="resetRpgProgress()" class="jelly-btn btn-pill btn-soft-pink">🔄 重置新周目</button>
+              <button type="button" onclick="saveRpgManual()" class="kid-big-btn sky" style="font-size:28px;">💾</button>
+              <button type="button" onclick="resetRpgProgress()" class="kid-big-btn soft" style="font-size:28px;">🔄</button>
             </div>
           </div>
-          <div style="font-size:13.5px;font-weight:900;color:#0369a1;">📖 十二大阿伦黛尔皇家秘宝与四大自然之灵图鉴</div>
-          <div class="rpg-grid-2">
+          <div class="kid-com-row" style="border-style:dashed;"><span class="kid-com-npc">📖</span><div class="kid-com-needs" style="font-size:24px;">${'🌟'.repeat(relicFound) || '❓'}</div></div>
+          <div class="kid-sticker-grid">
             ${RPG_RELICS.map((rl) => {
               const got = !!r.relics[rl.id];
-              return `
-                <div class="rpg-card ${got ? 'done' : ''}">
-                  <div class="rpg-card-top">
-                    <span class="rpg-card-name">${got ? rl.icon : '❓'} ${got ? rl.name : '未发现的皇家秘宝'}</span>
-                    <span style="font-size:11px;font-weight:800;color:${got ? '#15803d' : '#64748b'};">${got ? '已收录' : '线索'}</span>
-                  </div>
-                  <div class="rpg-card-desc">${rl.clue}</div>
-                </div>
-              `;
+              return `<button type="button" onclick="kidRelicHint('${rl.id}')" class="kid-sticker ${got ? 'got' : ''}" title="听一听线索">${got ? rl.icon : '❓'}</button>`;
             }).join('')}
           </div>
         `;
@@ -8667,6 +9101,7 @@
     initFaceTexture();
     initWorldAtlasTexture();
     initRpgSystem();
+    updateSoundButton();
     renderTabs();
     renderPanel();
     switchMainMode('outing');
